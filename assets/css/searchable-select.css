@@ -1,0 +1,123 @@
+.searchable-select {
+    position: relative;
+    width: 100%;
+}
+
+.searchable-select-control {
+    width: 100%;
+    padding: 10px 42px 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.searchable-select-control:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+.searchable-select.is-open .searchable-select-control {
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.25);
+}
+
+.searchable-select-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.searchable-select-toggle::before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 0 auto;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #666;
+    transition: transform 0.2s ease;
+}
+
+.searchable-select.is-open .searchable-select-toggle::before {
+    transform: rotate(180deg);
+}
+
+.searchable-select-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+}
+
+.searchable-select-option,
+.searchable-select-empty {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: 0.98rem;
+}
+
+.searchable-select-option {
+    cursor: pointer;
+}
+
+.searchable-select-option:hover,
+.searchable-select-option.is-active {
+    background: #eef2ff;
+    color: #2f3b87;
+}
+
+.searchable-select-empty {
+    color: #777;
+}
+
+.searchable-select-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filter-bar .searchable-select,
+.search-box .searchable-select {
+    flex: 0 1 220px;
+    min-width: 200px;
+}
+
+.filter-bar .searchable-select-control,
+.search-box .searchable-select-control {
+    padding: 8px 40px 8px 12px;
+    font-size: 0.95em;
+}
+
+@media (max-width: 768px) {
+    .filter-bar .searchable-select,
+    .search-box .searchable-select {
+        width: 100%;
+    }
+}

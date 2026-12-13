@@ -1,18 +1,16 @@
-# EventLogix – College Event Management System
+# College Event Management System (EventLogix)
 
-A PHP and MySQL web application for organizing college events, registrations, faculty coordination and evaluation results.
-
-## Modules
-- Admin: manage events, registrations, faculty, judges and results.
-- Faculty: access assigned events and judgment workflows.
-- Student: access event registration and participation features.
-- Reporting: generate Excel reports and evaluation sheets.
-
-## Technology
-PHP, MySQL, HTML, CSS, JavaScript and Python reporting scripts.
+PHP and MySQL application for college event registration, faculty assignments, judging, results and administration.
 
 ## Setup
-Configure a PHP web server and MySQL database. Supply database and external API credentials locally. Never commit real credentials, student records or runtime session files.
 
-## Status
-Source upload and application testing are pending.
+1. Install PHP with mysqli and MySQL.
+2. Import `database/schema.sql`.
+3. Set the environment variables listed in `.env.example` in your PHP server environment. The application does not automatically load .env files. Set DB_USERNAME and DB_PASSWORD for your local database.
+4. Create an administrator account in the users table using a PHP password_hash-generated password and the admin role. No real accounts are included.
+5. Configure optional API endpoints, email credentials and spreadsheet template paths privately. Python spreadsheet scripts require openpyxl.
+6. Ensure storage directories are writable and blocked from direct web access.
+
+## Security and limitations
+
+This is a sanitized source snapshot, not a production-ready security release. Existing faculty password storage and email/export logic require security review. No live data or generated documents are included. Database and integration testing is required.
